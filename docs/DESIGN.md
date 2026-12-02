@@ -328,7 +328,8 @@ the data, so it loops until everything has gone out.
 | `tests/soak.sh` | `make soak` | runs the stress test 50 times in a row, because the login race only showed up in some runs |
 | Sanitizers | `make asan`, `make tsan` | the whole suite under AddressSanitizer and ThreadSanitizer, which look for memory errors and data races |
 
-During development we ran everything on macOS. The code uses only standard POSIX calls, and the
+We developed on macOS and also ran the whole suite on Linux (Ubuntu 24.04, gcc 13.3). It builds
+with no warnings there and every test passes. The code uses only standard POSIX calls, and the
 tests print PASS or FAIL for each check.
 
 ## 12. Known limitations
