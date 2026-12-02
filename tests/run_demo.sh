@@ -66,6 +66,7 @@ start_client() {
     mkfifo "$TMP/in_$name"
     sleep 3600 > "$TMP/in_$name" &          # keeps the FIFO open for writing
     echo $! > "$TMP/hold_$name"
+    disown $!                               # so bash does not print "Killed" when we stop it
     ./client < "$TMP/in_$name" > "$TMP/out_$name" 2>&1 &
     echo $! > "$TMP/pid_$name"
 }
@@ -105,6 +106,7 @@ start_server() {
     mkfifo "$TMP/in_$name"
     sleep 3600 > "$TMP/in_$name" &
     echo $! > "$TMP/hold_$name"
+    disown $!
     ./server "$PORT" "$ROOT/users.txt" "$TMP/messages.db" < "$TMP/in_$name" > "$TMP/out_$name" 2>&1 &
     echo $! > "$TMP/pid_$name"
 }

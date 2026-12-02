@@ -209,7 +209,7 @@ static void *user_main(void *arg)
     snprintf(line, sizeof line, "LOGIN %s", USERS[u->idx]);
     send_line(u->fd, line);
     if (recv_line(&u->lr, line, sizeof line) != NET_LINE || strncmp(line, "OK", 2) != 0) {
-        snprintf(u->login_err, sizeof u->login_err, "login failed: %s", line);
+        snprintf(u->login_err, sizeof u->login_err, "login failed: %.100s", line);
         return NULL;
     }
     u->lr.timeout_ms = 200;
